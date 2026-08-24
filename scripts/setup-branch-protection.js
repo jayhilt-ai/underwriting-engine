@@ -172,24 +172,19 @@ function printHelp() {
 }
 
 function runWithGh(endpoint, payload) {
-  const command = [
-    'gh api --method PUT',
-    endpoint,
-    `--field enforce_admins=${payload.enforce_admins}`,
-    `--field required_pull_request_reviews='${JSON.stringify(payload.required_pull_request_reviews)}'`,
-    `--field required_status_checks='${JSON.stringify(payload.required_status_checks)}'`,
-    `--field restrictions='${payload.restrictions === null ? 'null' : JSON.stringify(payload.restrictions)}'`,
-    `--field required_linear_history=${payload.required_linear_history}`,
-    `--field allow_force_pushes=${payload.allow_force_pushes}`,
-    `--field allow_deletions=${payload.allow_deletions}`,
-    `--field required_conversation_resolution=${payload.required_conversation_resolution}`,
-    `--field lock_branch=${payload.lock_branch}`,
-    `--field allow_fork_syncing=${payload.allow_fork_syncing}`,
-    `--field required_signatures=${payload.required_signatures}`,
-  ].join(' ');
-
-  console.log(`\nRunning:\n${command}`);
-  execSync(command, { stdio: 'inherit' });
+  const tmpFile = path.join(process.cwd(), `.branch-protection-${Date.now()}.json`);
+  fs.writeFileSync(tmpFile, JSON.stringify(payload, null, 2), 'utf8');
+  try {
+    const command = `gh api --method PUT ${endpoint} --input ${tmpFile}`;
+    console.log(`\nRunning:\n${command}`);
+    execSync(command, { stdio: 'inherit' });
+  } finally {
+    try {
+      fs.unlinkSync(tmpFile);
+    } catch {
+      // ignore cleanup failure
+    }
+  }
 }
 
 async function runWithToken(endpoint, payload, token) {
