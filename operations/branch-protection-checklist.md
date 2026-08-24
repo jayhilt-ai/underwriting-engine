@@ -28,6 +28,9 @@ If you want this fully reproducible from CI/terminal, use the script:
 
 ```bash
 cd /Users/jasonhilton/Documents/Codex/2026-08-23/build-x20/outputs/underwriting-engine
+
+# one-click bootstrap for jayhilt-ai/underwriting-engine
+./scripts/bootstrap-branch-protection.sh
 ```
 
 ```bash
