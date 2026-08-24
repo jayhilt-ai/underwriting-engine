@@ -40,18 +40,50 @@ fi
     echo "The commands below still run, but branch protection will target $OWNER/$REPO." >&2
   fi
 
-  if ! git remote | grep -q '^origin$'; then
-    echo "No origin remote found. Checking if repository exists..."
-    if gh api "repos/$OWNER/$REPO" >/dev/null 2>&1; then
-      echo "Repository exists. Adding remote."
-      git remote add origin "https://github.com/$OWNER/$REPO.git"
-    else
-      echo "Repository not found. Creating and pushing with gh repo create..."
-      gh repo create "$REPO" --public --source . --remote origin --push
+  normalize_git_url() {
+    local input="$1"
+    input="$(printf '%s' "$input" | sed -E 's#^\\[.*\\]\\((.*)\\)$#\\1#')"
+    input="${input%/}"
+    echo "$input"
+  }
+
+  ensure_remote_and_repo() {
+    local desired="https://github.com/$OWNER/$REPO.git"
+    local has_origin=false
+    local current=""
+    if git remote | grep -q '^origin$'; then
+      has_origin=true
+      current="$(normalize_git_url "$(git remote get-url origin)")"
+      echo "origin remote exists as: $current"
     fi
-  else
-    echo "origin remote exists."
-  fi
+
+    if gh api "repos/$OWNER/$REPO" >/dev/null 2>&1; then
+      echo "Repository $OWNER/$REPO exists."
+      if [ "$has_origin" = false ] || [ "$current" != "$desired" ]; then
+        if [ "$has_origin" = true ]; then
+          git remote remove origin
+        fi
+        git remote add origin "$desired"
+        echo "Set origin to $desired"
+      fi
+      return 0
+    fi
+
+    if [ "$has_origin" = true ] && [ "$current" = "$desired" ]; then
+      echo "origin exists but repository $OWNER/$REPO does not exist or inaccessible. Removing stale remote."
+      git remote remove origin
+    fi
+
+    echo "Repository not found. Creating and pushing with gh repo create..."
+    gh repo create "$REPO" --public --source . --remote origin --push
+    echo "Ensuring origin remote points at $desired"
+    if git remote | grep -q '^origin$'; then
+      git remote remove origin
+    fi
+    git remote add origin "$desired"
+  }
+
+  ensure_remote_and_repo
 
   echo "Pushing to origin/$BRANCH..."
   git add .
