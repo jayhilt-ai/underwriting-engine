@@ -1,0 +1,406 @@
+[
+  {
+    "carrier": "INSTABRAIN",
+    "scenario": "quote_approved",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-IB-001",
+      "carrier": "INSTABRAIN"
+    },
+    "raw": {
+      "status": "APPROVED",
+      "quoteResponseId": "Q-IB-001",
+      "applicationId": "A-IB-001",
+      "premium": 89.5,
+      "eAppUrl": "https://instabrain.example/eapp/Q-IB-001"
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": true,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": true
+    }
+  },
+  {
+    "carrier": "INSTABRAIN",
+    "scenario": "quote_needs_more_info",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-IB-002",
+      "carrier": "INSTABRAIN"
+    },
+    "raw": {
+      "status": "REVIEW",
+      "quoteResponseId": "Q-IB-002",
+      "requiredFields": [
+        { "field": "heightInInches", "reason": "Out-of-range value for underwriting" }
+      ]
+    },
+    "expected": {
+      "decision": "NEEDS_MORE_INFO",
+      "requiredFieldCount": 1,
+      "hasRawRequiredFields": true,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": false,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "INSTABRAIN",
+    "scenario": "quote_declined",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-IB-003",
+      "carrier": "INSTABRAIN"
+    },
+    "raw": {
+      "status": "DECLINED",
+      "quoteResponseId": "Q-IB-003",
+      "isDeclined": true,
+      "applicationId": "A-IB-003"
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "INSTABRAIN",
+    "scenario": "quote_unknown_strict_error",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-IB-004",
+      "carrier": "INSTABRAIN"
+    },
+    "raw": {
+      "status": "MYSTERY_STATUS",
+      "quoteResponseId": "Q-IB-004"
+    },
+    "expected": {
+      "decision": "ERROR",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": false,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "ETHOS",
+    "scenario": "quote_approved",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-E-001",
+      "carrier": "ETHOS"
+    },
+    "raw": {
+      "decision": "APPROVED",
+      "quoteId": "Q-E-001",
+      "applicationId": "A-E-001",
+      "rate": 74,
+      "quoteUrl": "https://ethos.example/quote/Q-E-001"
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": true,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": true
+    }
+  },
+  {
+    "carrier": "ETHOS",
+    "scenario": "status_needs_more_info",
+    "apiMethod": "checkUnderwritingStatus",
+    "input": {
+      "carrier": "ETHOS",
+      "carrierApplicationId": "A-E-002"
+    },
+    "raw": {
+      "status": "needs_more_info",
+      "missingFields": ["incomeVerification", "licenseImage"],
+      "applicationId": "A-E-002",
+      "quoteId": "Q-E-002"
+    },
+    "expected": {
+      "decision": "NEEDS_MORE_INFO",
+      "requiredFieldCount": 2,
+      "hasRawRequiredFields": true,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "CHUBB",
+    "scenario": "quote_approved",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-CH-001",
+      "carrier": "CHUBB"
+    },
+    "raw": {
+      "decision": "approved",
+      "quoteId": "Q-CH-001",
+      "applicationId": "A-CH-001",
+      "monthlyPremium": 120,
+      "quoteUrl": "https://chubb.example/quote/Q-CH-001"
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": true,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": true
+    }
+  },
+  {
+    "carrier": "CHUBB",
+    "scenario": "quote_declined",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-CH-002",
+      "carrier": "CHUBB"
+    },
+    "raw": {
+      "status": "rejected",
+      "quoteId": "Q-CH-002",
+      "applicationId": "A-CH-002"
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "CHUBB",
+    "scenario": "status_pending_review",
+    "apiMethod": "checkUnderwritingStatus",
+    "input": {
+      "carrier": "CHUBB",
+      "carrierApplicationId": "A-CH-003"
+    },
+    "raw": {
+      "status": "review",
+      "missingRequirements": [
+        { "code": "medRecords", "message": "Need most recent EKG" }
+      ],
+      "applicationId": "A-CH-003"
+    },
+    "expected": {
+      "decision": "NEEDS_MORE_INFO",
+      "requiredFieldCount": 1,
+      "hasRawRequiredFields": true,
+      "hasPrice": false,
+      "hasQuoteId": false,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "COREBRIDGE",
+    "scenario": "quote_approved",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-CB-001",
+      "carrier": "COREBRIDGE"
+    },
+    "raw": {
+      "decision": "approved",
+      "quoteId": "Q-CB-001",
+      "applicationId": "A-CB-001",
+      "monthlyPremium": 95,
+      "eAppUrl": "https://corebridge.example/eapp/A-CB-001"
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": true,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": true
+    }
+  },
+  {
+    "carrier": "COREBRIDGE",
+    "scenario": "eapp_needs_more_info",
+    "apiMethod": "startEApp",
+    "input": {
+      "requestId": "REQ-CB-002",
+      "carrier": "COREBRIDGE"
+    },
+    "raw": {
+      "decision": "pending_documents",
+      "quoteId": "Q-CB-002",
+      "applicationId": "A-CB-002",
+      "missingFields": {
+        "driversLicense": true,
+        "bankStatement": true
+      }
+    },
+    "expected": {
+      "decision": "NEEDS_MORE_INFO",
+      "requiredFieldCount": 2,
+      "hasRawRequiredFields": true,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "COREBRIDGE",
+    "scenario": "quote_unknown_error",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-CB-003",
+      "carrier": "COREBRIDGE"
+    },
+    "raw": {
+      "decision": "maybe",
+      "note": "odd status from stage"
+    },
+    "expected": {
+      "decision": "ERROR",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": false,
+      "hasPolicyId": false,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "ETHOS",
+    "scenario": "quote_malformed_status_array",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-E-MALFORM-001",
+      "carrier": "ETHOS"
+    },
+    "raw": {
+      "decision": ["APPROVED", "approved"],
+      "quoteId": "Q-E-MALFORM-001",
+      "applicationId": "A-E-MALFORM-001"
+    },
+    "expected": {
+      "decision": "ERROR",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "ETHOS",
+    "scenario": "quote_declined_explicit",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-E-DECLINED-001",
+      "carrier": "ETHOS"
+    },
+    "raw": {
+      "status": "DECLINED",
+      "applicationId": "A-E-DECLINED-001"
+    },
+    "expected": {
+      "decision": "DECLINED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": false,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "CHUBB",
+    "scenario": "quote_case_mixed_approved",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-CH-MIXED-001",
+      "carrier": "CHUBB"
+    },
+    "raw": {
+      "decision": "ApPrOvEd",
+      "applicationId": "A-CH-MIXED-001"
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": false,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "CHUBB",
+    "scenario": "quote_unknown_status",
+    "apiMethod": "quote",
+    "input": {
+      "requestId": "REQ-CH-UNKNOWN-001",
+      "carrier": "CHUBB"
+    },
+    "raw": {
+      "status": "SENT_TO_ORBITAL_REVIEWERS",
+      "quoteId": "Q-CH-UNKNOWN-001",
+      "applicationId": "A-CH-UNKNOWN-001"
+    },
+    "expected": {
+      "decision": "ERROR",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": true,
+      "hasPolicyId": true,
+      "hasEAppUrl": false
+    }
+  },
+  {
+    "carrier": "COREBRIDGE",
+    "scenario": "status_missing_ids",
+    "apiMethod": "checkUnderwritingStatus",
+    "input": {
+      "carrier": "COREBRIDGE",
+      "carrierApplicationId": "A-CB-MISS-001"
+    },
+    "raw": {
+      "decision": "approved",
+      "note": "manual override with IDs hidden for this snapshot"
+    },
+    "expected": {
+      "decision": "APPROVED",
+      "requiredFieldCount": 0,
+      "hasRawRequiredFields": false,
+      "hasPrice": false,
+      "hasQuoteId": false,
+      "hasPolicyId": false,
+      "hasEAppUrl": false
+    }
+  }
+]

@@ -1,0 +1,24 @@
+<svg width="640" height="640" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="deep" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#08192f"/>
+      <stop offset="100%" stop-color="#1c3b70"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#e5c56a"/>
+      <stop offset="100%" stop-color="#b98d2a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="160" fill="url(#deep)"/>
+  <g transform="translate(120 120)">
+    <path d="M200 120 H360 V160 L270 220 V420 H230 V220 L140 160 V120 Z" fill="#0f2f5f"/>
+    <path d="M180 150 H380 V190 L280 255 V430 C280 462 246 462 246 430 V255 L146 190 V150 Z" fill="#10335f"/>
+    <path d="M246 430 V255 L185 214 L246 255 V430Z" fill="url(#accent)"/>
+    <path d="M280 430 V255 L339 214 L280 255 V430Z" fill="url(#accent)" opacity="0.92"/>
+    <path d="M246 255 L280 255 L280 280 L246 280Z" fill="url(#deep)"/>
+  </g>
+  <circle cx="320" cy="520" r="72" fill="none" stroke="url(#accent)" stroke-width="12"/>
+  <path d="M254 520 C254 477 288 442 331 442 H359 C402 442 436 477 436 520 C436 563 402 598 359 598 H331 C288 598 254 563 254 520 Z" fill="url(#deep)" stroke="url(#accent)" stroke-width="10"/>
+  <line x1="254" y1="520" x2="436" y2="520" stroke="url(#accent)" stroke-width="10"/>
+  <text x="320" y="588" text-anchor="middle" fill="#f8eabf" font-family="Avenir Next, Segoe UI, Helvetica, Arial, sans-serif" font-size="28" letter-spacing="5" font-weight="700">UNDERWRITE</text>
+</svg>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Copilot</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-shell">
+      <header class="topbar">
+        <img src="logo-mark.svg" alt="Company logo" class="brand-icon" />
+        <div>
+          <h1>AI Agent Copilot</h1>
+          <p>High-intent client support for your underwriting workflow.</p>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <section class="panel">
+          <h2>CRM Snapshot</h2>
+          <p>Paste a quick lead summary so recommendations are tailored.</p>
+          <label>
+            Context (optional)
+            <textarea id="contextInput" rows="7" placeholder='{"leadName":"Jane Miller","carrier":"ETHOS","status":"needs_more_info","notes":["Awaiting income docs","client asks about family budget"]}'></textarea>
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>Ask Copilot</h2>
+          <label>
+            Copilot token (optional)
+            <input id="copilotToken" type="password" placeholder="Bearer token (if required by server)" autocomplete="off" />
+          </label>
+          <label>
+            How can we help?
+            <textarea id="queryInput" rows="4" placeholder="Draft a follow-up message for a client who still needs medical records."></textarea>
+          </label>
+          <button id="sendBtn">Generate</button>
+          <p class="disclaimer">Tip: include desired tone, urgency, and constraints in your ask.</p>
+        </section>
+
+        <section class="panel">
+          <h2>Response</h2>
+          <div id="statusLine" class="status-line">Ready.</div>
+          <pre id="responseBox" class="response-box">Your responses will appear here.</pre>
+        </section>
+      </main>
+    </div>
+
+    <script src="copilot.js"></script>
+  </body>
+</html>

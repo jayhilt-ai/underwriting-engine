@@ -1,0 +1,22 @@
+<svg width="640" height="640" viewBox="0 0 640 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0d1f3a"/>
+      <stop offset="100%" stop-color="#142f5b"/>
+    </linearGradient>
+    <linearGradient id="crest-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#d6b55a"/>
+      <stop offset="100%" stop-color="#f0d47a"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="640" rx="170" fill="url(#bg)"/>
+  <circle cx="320" cy="320" r="190" fill="none" stroke="url(#crest-gold)" stroke-width="18"/>
+  <path d="M320 130 C420 185 505 250 505 355 C505 470 425 560 320 560 C215 560 135 470 135 355 C135 250 220 185 320 130 Z" fill="#0f2d5a" stroke="url(#crest-gold)" stroke-width="10"/>
+  <path d="M320 170 C390 215 455 275 455 360 C455 445 390 510 320 510 C250 510 185 445 185 360 C185 275 250 215 320 170 Z" fill="none" stroke="url(#crest-gold)" stroke-width="12"/>
+  <path d="M255 360 C268 270 372 270 385 360 L385 430 C385 468 320 492 320 492 C320 492 255 468 255 430Z" fill="#f2df96" opacity="0.95"/>
+  <path d="M282 300 L320 250 L358 300 L358 360 L320 387 L282 360Z" fill="none" stroke="#f8edc2" stroke-width="12"/>
+  <path d="M320 250 L320 387" stroke="url(#crest-gold)" stroke-width="14" stroke-linecap="round"/>
+  <path d="M298 340 C298 340 305 328 320 328 C335 328 342 340 342 352" fill="none" stroke="url(#bg)" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="320" cy="380" r="17" fill="url(#bg)"/>
+  <text x="320" y="595" text-anchor="middle" fill="#f7edbf" font-family="Bodoni MT, Didot, Garamond, serif" font-size="44" letter-spacing="3">REPUBLIC</text>
+</svg>

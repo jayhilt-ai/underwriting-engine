@@ -1,0 +1,30 @@
+{
+  "requestId": "REQ-2026-0001",
+  "carrier": "INSTABRAIN",
+  "applicant": {
+    "firstName": "Jamie",
+    "lastName": "Reynolds",
+    "dob": "1984-05-15",
+    "gender": "F",
+    "state": "TX",
+    "zip": "75201",
+    "smokingStatus": "non-smoker",
+    "heightInInches": 66,
+    "weightInLbs": 145
+  },
+  "coverage": {
+    "amount": 250000,
+    "termYears": 20,
+    "coverageType": "term",
+    "premiumMode": "monthly"
+  },
+  "email": "jamie.reynolds@example.com",
+  "phone": "2105550199",
+  "occupation": "Registered Nurse",
+  "annualIncome": 72000,
+  "beneficiaryName": "Taylor Reynolds",
+  "metadata": {
+    "agentId": "AGENT-777",
+    "leadSource": "web-chat"
+  }
+}

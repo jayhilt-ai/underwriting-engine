@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Carrier QA Fixture",
+  "type": "object",
+  "required": ["carrier", "scenario", "apiMethod", "input", "raw", "expected"],
+  "properties": {
+    "carrier": {
+      "type": "string",
+      "enum": ["INSTABRAIN", "ETHOS", "CHUBB", "COREBRIDGE", "PORTAL_FALLBACK"]
+    },
+    "scenario": {
+      "type": "string"
+    },
+    "apiMethod": {
+      "type": "string",
+      "enum": ["quote", "startEApp", "checkUnderwritingStatus"]
+    },
+    "input": {
+      "type": "object"
+    },
+    "raw": {
+      "type": "object"
+    },
+    "expected": {
+      "type": "object",
+      "required": ["decision"],
+      "properties": {
+        "decision": {
+          "type": "string",
+          "enum": ["APPROVED", "PENDING", "NEEDS_MORE_INFO", "DECLINED", "NOT_SUPPORTED", "ERROR"]
+        },
+        "requiredFieldCount": {
+          "type": "number",
+          "minimum": 0
+        },
+        "hasRawRequiredFields": {
+          "type": "boolean"
+        },
+        "hasPrice": {
+          "type": "boolean"
+        },
+        "hasQuoteId": {
+          "type": "boolean"
+        },
+        "hasPolicyId": {
+          "type": "boolean"
+        },
+        "hasEAppUrl": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

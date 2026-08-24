@@ -1,0 +1,46 @@
+name: release-gate
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  release-gate:
+    name: Release Gate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+
+      - name: Install dependencies
+        working-directory: outputs/underwriting-engine
+        run: npm install
+
+      - name: Run preflight and write JSON summary
+        working-directory: outputs/underwriting-engine
+        run: npm run qa:preflight -- --json | tee preflight-result.json
+
+      - name: Validate preflight status
+        working-directory: outputs/underwriting-engine
+        run: |
+          node -e "const fs=require('fs');const s=JSON.parse(fs.readFileSync('preflight-result.json','utf8'));if(s.status!=='passed'){console.error('Preflight failed:',s.reason||'unknown');process.exit(1);}console.log('Preflight status:',s.status);"
+
+      - name: Upload preflight result
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: release-preflight-result
+          path: outputs/underwriting-engine/preflight-result.json
+          if-no-files-found: warn
